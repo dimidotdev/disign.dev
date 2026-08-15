@@ -1,0 +1,10 @@
+interface:
+  display_name: "disign.dev"
+  short_description: "Visual identity for developer-designers"
+  icon_small: "./assets/favicon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#000000"
+  default_prompt: "Use $disign-dev to define this project’s visual identity and turn it into a practical frontend direction."
+
+policy:
+  allow_implicit_invocation: true
