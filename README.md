@@ -11,6 +11,8 @@ Visual identity and frontend direction for developers who also design.
 
 `disign.dev` is a lightweight Codex skill for discovering a project's own visual identity, researching useful references, comparing frontend foundations, documenting decisions, and translating direction into code. It guides judgment without creating a process that competes with the work.
 
+The canonical brand and Open Design handoff live in [`DESIGN.md`](./DESIGN.md).
+
 ## Install
 
 The recommended path is Codex's skill installer. Invoke `$skill-installer` and ask:
@@ -69,6 +71,7 @@ It does not create test suites, watch processes, recursive evaluations, or open-
 - [`brand/favicon.svg`](./brand/favicon.svg): black field with a white lower-left dot;
 - [`brand/icon.svg`](./brand/icon.svg): white field with a black lower-left dot;
 - [`public/favicon.svg`](./public/favicon.svg): ready for the future website.
+- [`public/icon.svg`](./public/icon.svg): website-ready primary logo.
 
 The dot diameter is 20% of the square and remains inside its bounds.
 
