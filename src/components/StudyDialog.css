@@ -173,13 +173,13 @@
   overflow: hidden;
   background: #111;
   pointer-events: none;
-  will-change: transform, border-radius;
+  will-change: left, top, width, height, border-radius;
 }
 
 .study-dialog__transition img {
   position: absolute;
   max-width: none;
-  will-change: transform, object-position;
+  will-change: left, top, width, height, object-position;
 }
 
 .study-dialog__transition span {

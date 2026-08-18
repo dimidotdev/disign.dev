@@ -311,7 +311,7 @@ When generating or editing the website in Open Design:
 | 2026-08-17 | The first archive view keeps all six studies in one uninterrupted accordion row; Study 03 is its default state and every closed panel has equal width | confirmed for local prototype |
 | 2026-08-17 | Every study is a manifesto chapter reached through a reversible card-to-cover transition | confirmed for local prototype |
 | 2026-08-17 | `A ferramenta amplia.` reveals a slowly drifting, full-scene mountain landscape through the moving type | confirmed for development preview |
-| 2026-08-17 | The chapter cover uses one measured image plane from accordion to dialog and back, with a transform-only FLIP and decoded handoff | confirmed for development preview |
+| 2026-08-17 | The chapter cover uses one measured image plane from accordion to dialog and back, with undistorted rect interpolation and decoded handoff | confirmed for production |
 | 2026-08-17 | A 1200 × 630 editorial OG carries the manifesto typography and mountain image into link previews | confirmed for development preview |
 | 2026-08-17 | The production build is published as the `disign-dev` Cloudflare Worker with Static Assets and the apex `disign.dev` as its Custom Domain | confirmed for production |
 
@@ -329,7 +329,7 @@ Status: live at `https://disign.dev` on Cloudflare Workers; the Pages previews r
 - Archive: six local photographs form one uninterrupted centered row. The active panel opens more decisively through greater expansion, internal drift, tilt, and a longer authored easing curve.
 - Rest state: after the handoff and whenever the pointer leaves a study, Study 03 regains the expanded position through the same continuous easing. Every inactive panel uses equal flex weight.
 - Card behavior: the public, MIT-licensed ReUI `c-card-8` informed the restrained image zoom, lower gradient, and metadata treatment; the implementation remains project-native JSX and CSS.
-- Study dialog: every card is a manifesto chapter with a title, subtitle, and concise argument. The clipped frame and the larger image plane inside it are measured independently, then carried by a transform-only FLIP into the modal cover. Closing reverses the same crop to the locked card before restoring focus in the handoff frame.
+- Study dialog: every card is a manifesto chapter with a title, subtitle, and concise argument. The clipped frame and the larger image plane inside it are measured independently, then animated through isotropic rect and crop interpolation into the modal cover. Closing reverses the same crop seamlessly to the locked card without aspect distortion before restoring focus in the handoff frame.
 - Responsive equivalent: the six studies remain on the same horizontal line at every width. On narrow screens the handoff first lands at the original photograph's exact width, then the row opens once more so all five neighboring studies gain a legible presence.
 - Reduced-motion equivalent: the opening, return, and contraction are skipped, and the complete readable scene is available immediately.
 

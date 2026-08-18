@@ -17,27 +17,7 @@ const relativeRect = (inner, outer) => ({
   height: inner.height,
 });
 
-const getTransitionTransforms = (source, target) => {
-  const frameScaleX = source.frame.width / Math.max(1, target.frame.width);
-  const frameScaleY = source.frame.height / Math.max(1, target.frame.height);
-  const sourceImageWidth = source.image.width / Math.max(frameScaleX, 0.001);
-  const sourceImageHeight = source.image.height / Math.max(frameScaleY, 0.001);
 
-  return {
-    frame: {
-      x: source.frame.left - target.frame.left,
-      y: source.frame.top - target.frame.top,
-      scaleX: frameScaleX,
-      scaleY: frameScaleY,
-    },
-    image: {
-      x: source.image.left / Math.max(frameScaleX, 0.001) - target.image.left,
-      y: source.image.top / Math.max(frameScaleY, 0.001) - target.image.top,
-      scaleX: sourceImageWidth / Math.max(1, target.image.width),
-      scaleY: sourceImageHeight / Math.max(1, target.image.height),
-    },
-  };
-};
 
 export default function StudyDialog({ selection, onClose }) {
   const dialogRef = useRef(null);
@@ -110,9 +90,12 @@ export default function StudyDialog({ selection, onClose }) {
       frame: rectValues(frameRect),
       image: relativeRect(imageRect, frameRect),
       radius: window.getComputedStyle(cover).borderRadius,
-      objectPosition: window.getComputedStyle(image).objectPosition,
+      objectPosition:
+        window.getComputedStyle(image).objectPosition ||
+        item?.coverPosition ||
+        '50% 50%',
     };
-  }, []);
+  }, [item]);
 
   const restoreSourceFocus = useCallback(() => {
     if (!item) return;
@@ -184,22 +167,33 @@ export default function StudyDialog({ selection, onClose }) {
 
     timelineRef.current?.kill();
     changeStage('opening');
-    const from = getTransitionTransforms(source, cover);
     gsap.set(panel, { opacity: 0 });
     gsap.set(coverRef.current, { opacity: 0 });
     gsap.set(transition, {
       display: 'block',
-      ...cover.frame,
-      ...from.frame,
+      left: source.frame.left,
+      top: source.frame.top,
+      width: source.frame.width,
+      height: source.frame.height,
       borderRadius: source.radius,
       opacity: 1,
-      transformOrigin: 'top left',
+      x: 0,
+      y: 0,
+      scaleX: 1,
+      scaleY: 1,
+      clearProps: 'transform',
     });
     gsap.set(transitionImage, {
-      ...cover.image,
-      ...from.image,
+      left: source.image.left,
+      top: source.image.top,
+      width: source.image.width,
+      height: source.image.height,
       objectPosition: source.objectPosition,
-      transformOrigin: 'top left',
+      x: 0,
+      y: 0,
+      scaleX: 1,
+      scaleY: 1,
+      clearProps: 'transform',
     });
     gsap.set(shade, {
       backgroundImage: source.overlayBackground,
@@ -213,10 +207,10 @@ export default function StudyDialog({ selection, onClose }) {
     timeline.to(
       transition,
       {
-        x: 0,
-        y: 0,
-        scaleX: 1,
-        scaleY: 1,
+        left: cover.frame.left,
+        top: cover.frame.top,
+        width: cover.frame.width,
+        height: cover.frame.height,
         borderRadius: cover.radius,
         duration: 0.82,
         ease: 'power3.out',
@@ -226,10 +220,10 @@ export default function StudyDialog({ selection, onClose }) {
     timeline.to(
       transitionImage,
       {
-        x: 0,
-        y: 0,
-        scaleX: 1,
-        scaleY: 1,
+        left: cover.image.left,
+        top: cover.image.top,
+        width: cover.image.width,
+        height: cover.image.height,
         objectPosition: cover.objectPosition,
         duration: 0.82,
         ease: 'power3.out',
@@ -276,26 +270,31 @@ export default function StudyDialog({ selection, onClose }) {
 
     timelineRef.current?.kill();
     changeStage('closing');
-    const to = getTransitionTransforms(source, cover);
     gsap.set(transition, {
       display: 'block',
-      ...cover.frame,
-      x: 0,
-      y: 0,
-      scaleX: 1,
-      scaleY: 1,
+      left: cover.frame.left,
+      top: cover.frame.top,
+      width: cover.frame.width,
+      height: cover.frame.height,
       borderRadius: cover.radius,
       opacity: 1,
-      transformOrigin: 'top left',
-    });
-    gsap.set(transitionImage, {
-      ...cover.image,
       x: 0,
       y: 0,
       scaleX: 1,
       scaleY: 1,
+      clearProps: 'transform',
+    });
+    gsap.set(transitionImage, {
+      left: cover.image.left,
+      top: cover.image.top,
+      width: cover.image.width,
+      height: cover.image.height,
       objectPosition: cover.objectPosition,
-      transformOrigin: 'top left',
+      x: 0,
+      y: 0,
+      scaleX: 1,
+      scaleY: 1,
+      clearProps: 'transform',
     });
     gsap.set(shade, {
       backgroundImage: source.overlayBackground,
@@ -308,7 +307,10 @@ export default function StudyDialog({ selection, onClose }) {
     timeline.to(
       transition,
       {
-        ...to.frame,
+        left: source.frame.left,
+        top: source.frame.top,
+        width: source.frame.width,
+        height: source.frame.height,
         borderRadius: source.radius,
         duration: 0.8,
         ease: 'power3.out',
@@ -318,7 +320,10 @@ export default function StudyDialog({ selection, onClose }) {
     timeline.to(
       transitionImage,
       {
-        ...to.image,
+        left: source.image.left,
+        top: source.image.top,
+        width: source.image.width,
+        height: source.image.height,
         objectPosition: source.objectPosition,
         duration: 0.8,
         ease: 'power3.out',
