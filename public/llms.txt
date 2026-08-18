@@ -1,0 +1,7 @@
+# disign.dev
+
+> Um manifesto sobre minimalismo, design útil e construção intencional.
+
+O site apresenta a identidade e o método do projeto disign.dev.
+
+- [Código-fonte e skill](https://github.com/dimidotdev/disign.dev)

@@ -1,0 +1,216 @@
+.study-dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  color: var(--color-text);
+  background: transparent;
+}
+
+.study-dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.study-dialog::backdrop {
+  background: rgb(0 0 0 / 0%);
+  transition: background-color 520ms ease;
+}
+
+.study-dialog[open]::backdrop {
+  background: rgb(0 0 0 / 82%);
+}
+
+.study-dialog[data-state="closing"]::backdrop {
+  background: rgb(0 0 0 / 0%);
+  transition-duration: 780ms;
+}
+
+@starting-style {
+  .study-dialog[open]::backdrop {
+    background: rgb(0 0 0 / 0%);
+  }
+}
+
+.study-dialog__panel {
+  position: relative;
+  display: grid;
+  width: min(calc(100vw - 2rem), 68rem);
+  height: min(86dvh, 54rem);
+  overflow: hidden;
+  grid-template-rows: clamp(15rem, 39dvh, 24rem) minmax(0, 1fr);
+  border-radius: clamp(0.75rem, 1.4vw, 1.15rem);
+  background: #070707;
+  box-shadow: 0 2rem 8rem rgb(0 0 0 / 55%);
+  opacity: 0;
+}
+
+.study-dialog__cover {
+  position: relative;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  background: #111;
+}
+
+.study-dialog__cover img,
+.study-dialog__transition img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.study-dialog__content {
+  min-height: 0;
+  padding: clamp(1.75rem, 4vw, 3.75rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translate3d(0, 1rem, 0);
+  transition:
+    opacity 440ms ease 120ms,
+    transform 620ms var(--ease-out) 120ms;
+}
+
+.study-dialog[data-state="open"] .study-dialog__content {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.study-dialog[data-state="closing"] .study-dialog__content {
+  opacity: 0;
+  transform: translate3d(0, 0.7rem, 0);
+  transition-delay: 0ms;
+}
+
+.study-dialog__close {
+  appearance: none;
+  position: absolute;
+  z-index: 5;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(0 0 0 / 58%);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 240ms ease,
+    background-color 240ms ease;
+}
+
+.study-dialog__close:hover,
+.study-dialog__close:focus-visible {
+  color: #000;
+  background: #fff;
+}
+
+.study-dialog__close:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.study-dialog__eyebrow,
+.study-dialog h2,
+.study-dialog__subtitle,
+.study-dialog__body {
+  margin: 0;
+}
+
+.study-dialog__eyebrow {
+  color: var(--color-text-quiet);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.study-dialog h2 {
+  margin-top: 0.9rem;
+  font-size: clamp(2.75rem, 6vw, 5.75rem);
+  font-weight: 520;
+  letter-spacing: -0.07em;
+  line-height: 0.86;
+}
+
+.study-dialog__subtitle {
+  max-width: 34rem;
+  margin-top: clamp(1.4rem, 3vh, 2.25rem);
+  font-family: "Instrument Serif", "Iowan Old Style", "Times New Roman", serif;
+  font-size: clamp(1.55rem, 3vw, 2.5rem);
+  font-style: italic;
+  line-height: 1.02;
+}
+
+.study-dialog__body {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  color: var(--color-text-muted);
+  font-size: clamp(0.94rem, 1.2vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.study-dialog__transition {
+  position: fixed;
+  z-index: 10;
+  display: none;
+  overflow: hidden;
+  background: #111;
+  pointer-events: none;
+  will-change: transform, border-radius;
+}
+
+.study-dialog__transition img {
+  position: absolute;
+  max-width: none;
+  will-change: transform, object-position;
+}
+
+.study-dialog__transition span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgb(0 0 0 / 72%) 100%);
+}
+
+@media (max-width: 45rem) {
+  .study-dialog__panel {
+    width: calc(100vw - 1rem);
+    height: calc(100dvh - 1rem);
+    grid-template-rows: min(38dvh, 21rem) minmax(0, 1fr);
+    border-radius: 0.85rem;
+  }
+
+  .study-dialog__content {
+    padding: 1.75rem 1.5rem max(2rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-dialog::backdrop,
+  .study-dialog__content,
+  .study-dialog__close {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .study-dialog__panel {
+    border: 1px solid CanvasText;
+  }
+}

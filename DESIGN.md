@@ -2,7 +2,7 @@
 
 Status: active
 Inspiration: active, free-first
-Updated: 2026-08-15
+Updated: 2026-08-17
 
 This document is the canonical visual record for `disign.dev`. When a cached favicon, imported preview, generated palette, or prior artifact conflicts with it, this document and the SVG files in `brand/` are authoritative.
 
@@ -306,6 +306,49 @@ When generating or editing the website in Open Design:
 | 2026-08-15 | Minimalism and sophistication come from proportion and restraint | confirmed |
 | 2026-08-15 | External inspiration is free-first and license-aware | confirmed |
 | 2026-08-15 | The process explicitly forbids unbounded test and validation loops | confirmed |
+| 2026-08-17 | First website movement uses the supplied monochrome camera photograph in a timed ScrollExpand, followed by a calm manifesto scene | confirmed for local prototype |
+| 2026-08-17 | `Explorar` reverses the opening plane and expansion, handing the camera photograph into the central study card | confirmed for local prototype |
+| 2026-08-17 | The first archive view keeps all six studies in one uninterrupted accordion row; Study 03 is its default state and every closed panel has equal width | confirmed for local prototype |
+| 2026-08-17 | Every study is a manifesto chapter reached through a reversible card-to-cover transition | confirmed for local prototype |
+| 2026-08-17 | `A ferramenta amplia.` reveals a slowly drifting, full-scene mountain landscape through the moving type | confirmed for development preview |
+| 2026-08-17 | The chapter cover uses one measured image plane from accordion to dialog and back, with a transform-only FLIP and decoded handoff | confirmed for development preview |
+| 2026-08-17 | A 1200 × 630 editorial OG carries the manifesto typography and mountain image into link previews | confirmed for development preview |
+| 2026-08-17 | The production build is published as the `disign-dev` Cloudflare Worker with Static Assets and the apex `disign.dev` as its Custom Domain | confirmed for production |
+
+## Current website prototype
+
+Status: live at `https://disign.dev` on Cloudflare Workers; the Pages previews remain available as development and recovery references.
+
+- Narrative thesis: the tool can amplify a decision, but the creator's eye gives it direction.
+- Opening beat: one second of stillness, then the supplied photograph expands from an editorial crop to full bleed.
+- Peak: `Primeiro, o olhar.` appears only after the image owns the viewport.
+- Transition: the completed image moves away as one plane, revealing the already composed manifesto beneath it.
+- Resolution: `A ferramenta amplia.` reveals the mountain landscape as a slow spatial drift while `O olhar decide.` remains the high-contrast human counterpoint.
+- Manifesto resolution: after a readable hold, the two statements gain space and settle to the left while the primary exploration action appears in the same confirming gesture.
+- Exploration handoff: the departing photographic plane returns along the same path, then the original expansion runs in reverse until its frame coincides with the central archive card.
+- Archive: six local photographs form one uninterrupted centered row. The active panel opens more decisively through greater expansion, internal drift, tilt, and a longer authored easing curve.
+- Rest state: after the handoff and whenever the pointer leaves a study, Study 03 regains the expanded position through the same continuous easing. Every inactive panel uses equal flex weight.
+- Card behavior: the public, MIT-licensed ReUI `c-card-8` informed the restrained image zoom, lower gradient, and metadata treatment; the implementation remains project-native JSX and CSS.
+- Study dialog: every card is a manifesto chapter with a title, subtitle, and concise argument. The clipped frame and the larger image plane inside it are measured independently, then carried by a transform-only FLIP into the modal cover. Closing reverses the same crop to the locked card before restoring focus in the handoff frame.
+- Responsive equivalent: the six studies remain on the same horizontal line at every width. On narrow screens the handoff first lands at the original photograph's exact width, then the row opens once more so all five neighboring studies gain a legible presence.
+- Reduced-motion equivalent: the opening, return, and contraction are skipped, and the complete readable scene is available immediately.
+
+### Prototype photography
+
+The photographs in `assets/` are published on the production site at the owner's direction. Their optimized WebP derivatives live in `public/media/`; the Pexels identifiers and supplied author handles are recorded in `THIRD_PARTY_NOTICES.md`. The permanent authorship/provenance record for the original camera photograph should still be completed.
+- Typographic contrast: `O olhar decide.` changes to the locally served Instrument Serif Italic, separating human judgment from the neutral tool statement without changing the achromatic system.
+- Action status: `Explorar` is confirmed as the scene's action and uses a project-native square outline that fills white and inverts its text on hover, keyboard focus, and touch press; no Shadcnblocks code or dependency is used.
+- Action handoff: `Explorar` runs the approved reverse plane and contraction into Study 03.
+- Masked phrase: the mountain landscape is projected as a full-scene plane behind `A ferramenta amplia.`; as the phrase moves left, its glyphs reveal the corresponding region of that plane, which also drifts slowly when motion is allowed.
+- Action caption: `Um manifesto sobre design útil` moves out of the opening overlay and becomes a quiet caption beneath `Explorar`.
+- Social preview: `public/og-disign.jpg` is a 1200 × 630 continuation of the same black field, typographic contrast, and mountain plane; Open Graph and large-image card metadata are present in the document head.
+- Return behavior: the unchanged `disign.dev` wordmark links to the canonical site root, causing a full navigation that restarts the opening.
+- Compact expression: a wider initial crop protects the camera subject; type and layout are recomposed rather than proportionally reduced.
+- Reduced-motion expression: no timed overlay or automatic transition; the photograph and both statements appear as a static editorial sequence.
+- Failure expression: missing media falls back to an achromatic plane while the wordmark and message remain intact.
+- Input rule: native page scrolling is never synthesized, blocked, or used as an animation clock for this opening.
+- Source note: ScrollExpand is adapted from React Bits; upstream terms are recorded separately and are not relicensed by this repository's MIT license.
+- Asset note: the camera photograph was supplied in the repository and published at the owner's direction; its permanent provenance record remains to be completed.
 
 ## Open questions
 

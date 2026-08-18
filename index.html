@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="disign.dev — um manifesto sobre minimalismo, design útil e construção intencional."
+    />
+    <link rel="canonical" href="https://disign.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="disign.dev" />
+    <meta property="og:title" content="disign.dev — O olhar decide." />
+    <meta
+      property="og:description"
+      content="Um manifesto sobre minimalismo, design útil e construção intencional."
+    />
+    <meta property="og:url" content="https://disign.dev/" />
+    <meta
+      property="og:image"
+      content="https://disign.dev/og-disign.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A ferramenta amplia. O olhar decide. sobre uma paisagem em preto e branco."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="disign.dev — O olhar decide." />
+    <meta
+      name="twitter:description"
+      content="Um manifesto sobre minimalismo, design útil e construção intencional."
+    />
+    <meta
+      name="twitter:image"
+      content="https://disign.dev/og-disign.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="A ferramenta amplia. O olhar decide. sobre uma paisagem em preto e branco."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>disign</title>
+  </head>
+  <body>
+    <div id="root">
+      <main class="static-experience">
+        <section class="static-opening" aria-labelledby="static-title">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/media/olhar-960.webp 960w, /media/olhar-1600.webp 1600w, /media/olhar-2400.webp 2400w"
+              sizes="100vw"
+            />
+            <img
+              src="/media/olhar-1600.jpg"
+              width="1600"
+              height="1066"
+              alt="Câmera Leica sobre uma mesa de trabalho, ao lado de um notebook."
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div class="static-opening__copy">
+            <h1 id="static-title">disign.dev</h1>
+          </div>
+          <noscript>
+            <div class="no-js-opening-message">
+              <strong>Primeiro, o olhar.</strong>
+            </div>
+          </noscript>
+        </section>
+
+        <section
+          class="manifesto-scene manifesto-scene--resolved"
+          aria-labelledby="static-manifesto-title"
+          data-manifesto-state="resolved"
+        >
+          <header class="manifesto-scene__masthead">
+            <a class="wordmark" href="https://disign.dev" aria-label="disign.dev — reiniciar apresentação">
+              <img class="wordmark__mark" src="/icon.svg" width="16" height="16" alt="" />
+              disign.dev
+            </a>
+          </header>
+          <div class="manifesto-scene__composition">
+            <p class="manifesto-scene__eyebrow">Design útil, por princípio</p>
+            <h2 id="static-manifesto-title">
+              <span class="static-masked-heading">A ferramenta amplia.</span>
+              <span class="manifesto-scene__decision">O olhar decide.</span>
+            </h2>
+            <p class="manifesto-scene__body">
+              Design começa antes da interface: naquilo que escolhemos ver, preservar e transformar.
+            </p>
+            <div class="manifesto-scene__action-group" aria-hidden="false">
+              <a class="manifesto-scene__action manifesto-scene__action--static" href="#estudos">
+                Explorar
+              </a>
+              <p class="manifesto-scene__caption">Um manifesto sobre design útil</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="estudos" class="static-portfolio" aria-labelledby="static-portfolio-title">
+          <header class="static-portfolio__header">
+            <h2 id="static-portfolio-title">Estudos visuais</h2>
+          </header>
+          <div class="static-portfolio__grid">
+            <article><img src="/media/estrutura-brutalista-800.webp" width="800" height="1422" alt="Quina de um edifício de tijolos vista de baixo contra o céu." loading="lazy" /><h3>Estrutura</h3></article>
+            <article><img src="/media/contraste-urbano-800.webp" width="800" height="1202" alt="Faixa de céu claro entre duas torres escuras, com postes na base." loading="lazy" /><h3>Intervalo</h3></article>
+            <article><img src="/media/olhar-960.webp" width="1600" height="1066" alt="Câmera Leica sobre uma mesa de trabalho, ao lado de um notebook." loading="lazy" /><h3>O olhar</h3></article>
+            <article><img src="/media/memoria-fachada-800.webp" width="800" height="1422" alt="Fachada histórica ornamentada vista em perspectiva diagonal." loading="lazy" /><h3>Memória</h3></article>
+            <article><img src="/media/geometria-vertical-800.webp" width="800" height="1422" alt="Arranha-céus vistos de baixo formando diagonais ao redor do céu." loading="lazy" /><h3>Geometria</h3></article>
+            <article><img src="/media/materia-e-natureza-800.webp" width="800" height="1203" alt="Fachada escura e copa de árvore em silhueta separadas por um céu branco." loading="lazy" /><h3>Matéria</h3></article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

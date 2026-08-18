@@ -9,7 +9,7 @@
 
 Visual identity and frontend direction for developers who also design.
 
-`disign.dev` is a lightweight Codex skill for discovering a project's own visual identity, researching useful references, comparing frontend foundations, documenting decisions, and translating direction into code. It guides judgment without creating a process that competes with the work.
+`disign.dev` is a website and a lightweight Codex skill for discovering a project's own visual identity, researching useful references, comparing frontend foundations, documenting decisions, and translating direction into code. It guides judgment without creating a process that competes with the work.
 
 The canonical brand and Open Design handoff live in [`DESIGN.md`](./DESIGN.md).
 
@@ -55,6 +55,42 @@ At the kickoff of a public-facing frontend with no identity decision, the skill 
 
 The skill is intentionally quiet during routine feature work and isolated styling fixes.
 
+## Website development
+
+The website currently contains its first narrative arc: a timed, non-scroll-driven image expansion, the opening manifesto, a reversed shared-image handoff into a six-study accordion, and six editorial chapters reached through reversible photographic covers.
+
+Requires Node.js `^20.19.0` or `>=22.12.0`.
+
+```sh
+npm ci
+npm run dev
+```
+
+Create a production build locally with:
+
+```sh
+npm run build
+```
+
+The public website is deployed as a Cloudflare Worker with Static Assets:
+
+- production: <https://disign.dev>
+- Worker: `disign-dev`
+- deployment configuration: [`wrangler.jsonc`](./wrangler.jsonc)
+
+Build and deploy the current working tree with:
+
+```sh
+npm run deploy
+```
+
+The Cloudflare Pages builds remain available as development and recovery previews:
+
+- stable development alias: <https://development.disign-dev-preview.pages.dev>
+- approved immutable build: <https://7b623edc.disign-dev-preview.pages.dev>
+
+The apex domain is attached directly to the Worker; `www.disign.dev` is intentionally left unconfigured.
+
 ## What it leaves behind
 
 - one concise `DESIGN.md`, not a documentation maze;
@@ -77,7 +113,7 @@ The dot diameter is 20% of the square and remains inside its bounds.
 
 ## Repository
 
-The distributable skill lives in [`skills/disign-dev`](./skills/disign-dev). The repository root is reserved for the future `disign.dev` website and shared brand assets.
+The distributable skill lives in [`skills/disign-dev`](./skills/disign-dev). The repository root contains the `disign.dev` website and shared brand assets.
 
 ## License
 

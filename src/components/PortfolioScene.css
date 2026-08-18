@@ -1,0 +1,87 @@
+.portfolio-scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--color-canvas);
+}
+
+.portfolio-scene__masthead {
+  position: absolute;
+  z-index: 4;
+  top: max(1.5rem, env(safe-area-inset-top));
+  right: var(--page-gutter);
+  left: var(--page-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+}
+
+.portfolio-scene__lead {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+}
+
+.portfolio-gallery--handoff {
+  width: min(calc(80vw + 60px), calc(100vw - (2 * var(--page-gutter))));
+  height: 58vh !important;
+  height: 58svh !important;
+  transform: translateX(calc(3.2vw + 6px));
+  transition: transform 920ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.portfolio-gallery [data-gallery-item="olhar"] .ag-panel__media {
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+}
+
+.portfolio-gallery [data-gallery-item="olhar"] .ag-panel__media img {
+  object-position: 53% 61%;
+  transform: scale(1.16);
+}
+
+.portfolio-gallery [data-gallery-item="olhar"] .ag-panel__trigger:hover .ag-panel__media img,
+.portfolio-gallery [data-gallery-item="olhar"] .ag-panel__trigger:focus-visible .ag-panel__media img,
+.portfolio-gallery [data-gallery-item="olhar"].ag-panel--active .ag-panel__media img {
+  transform: scale(1.16);
+}
+
+.portfolio-scene--preparing .ag-panel__trigger {
+  cursor: default;
+  pointer-events: none;
+}
+
+@media (max-width: 32.5rem) {
+  .portfolio-scene__masthead {
+    top: max(1.25rem, env(safe-area-inset-top));
+  }
+
+  .portfolio-gallery--handoff {
+    width: calc(100vw - 2rem);
+    height: 54vh !important;
+    height: 54svh !important;
+  }
+
+  .portfolio-scene--preparing .portfolio-gallery--handoff {
+    transform: translateX(calc(0.7vw + 2.57px));
+  }
+
+  .portfolio-scene--interactive .portfolio-gallery--handoff {
+    transform: translateX(calc(3.4vw + 0.9px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-scene__lead {
+    min-height: auto;
+    padding-block: clamp(6rem, 16vh, 10rem);
+  }
+
+  .portfolio-gallery--handoff {
+    height: min(58svh, 42rem) !important;
+  }
+}

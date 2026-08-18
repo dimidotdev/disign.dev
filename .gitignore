@@ -8,3 +8,7 @@ build/
 .next/
 .vercel/
 .wrangler/
+.vite/
+*.log
+*:Zone.Identifier
+referencia/
